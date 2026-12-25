@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #ff4fa3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: monospace;
+}
+
+#rose {
+    font-size: clamp(5px, 1.65vw, 12px);
+    line-height: 1;
+    white-space: pre;
+    text-align: center;
+    color: #ff4fa3;
+    text-shadow: 0 0 5px #ff168b, 0 0 12px #ff168b;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    border: 1px solid #ff4fa3;
+    border-radius: 25px;
+    color: #ff4fa3;
+    background: transparent;
+    font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<pre id="rose"></pre>
+
+<button id="musicButton">Включить музыку</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const drawing = [
+"                 . . . . .                 ",
+"            . . . . . . . . .              ",
+"         . . . . . . . . . . . .            ",
+"       . . . . . . . . . . . . . .          ",
+"      . . . . . . . . . . . . . . .         ",
+"     . . . . . . . . . . . . . . . .        ",
+"    . . . . . . . . . . . . . . . . .       ",
+"     . . . . . . . . . . . . . . . .        ",
+"      . . . . . . . . . . . . . . .         ",
+"        . . . . . . . . . . . . .           ",
+"          . . . . . . . . . . .             ",
+"             . . . . . . .                  ",
+"                 . . .                      ",
+"                   |                        ",
+"                   |                        ",
+"                \\  |  /                     ",
+"                 \\ | /                      ",
+"                  \\|/                       ",
+"                   |                        ",
+"                   |                        ",
+"                   |                        "
+];
+
+const rose = document.getElementById("rose");
+let line = 0;
+
+function drawRose() {
+    if (line < drawing.length) {
+        rose.textContent += drawing[line] + "\n";
+        line++;
+        setTimeout(drawRose, 180);
+    }
+}
+
+drawRose();
+
+document.getElementById("musicButton").onclick = async () => {
+    const music = document.getElementById("music");
+    try {
+        await music.play();
+        document.getElementById("musicButton").textContent = "Музыка играет";
+    } catch (e) {
+        document.getElementById("musicButton").textContent = "Не удалось включить музыку";
+    }
+};
+</script>
+
+</body>
+</html>
